@@ -1,0 +1,23 @@
+# Security updates only. A limit of 0 turns off routine version updates,
+# which cost Actions minutes. Security updates ignore the limit and need
+# "Dependabot security updates" turned on in the repository settings.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /wiki
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
