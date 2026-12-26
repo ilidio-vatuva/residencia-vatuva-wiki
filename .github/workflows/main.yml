@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
 
+# Dois merges seguidos lançavam dois deploys no mesmo servidor: os `npm ci` pisavam-se
+# em node_modules e a wiki ficava em baixo. O segundo espera pelo primeiro.
+concurrency:
+  group: deploy-wiki
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
