@@ -38,3 +38,7 @@ Wiki.js will be available at **http://localhost:8080**.
 Swagger API docs: **http://localhost:8080/api/docs**
 
 On first launch, you'll be guided through the setup wizard to create your admin account.
+
+## Só de leitura
+
+A wiki está a ser substituída pelos documentos da Residência (Epic 98): as páginas podem ser lidas, mas não alteradas, nem por administradores. Para a reabrir, põe `WIKI_READ_ONLY=false` no `.env` da raiz e reinicia com `pm2 restart wiki`.

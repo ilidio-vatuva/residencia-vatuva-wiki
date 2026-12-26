@@ -7,6 +7,7 @@ const PubSub = require('graphql-subscriptions').PubSub
 const { LEVEL, MESSAGE } = require('triple-beam')
 const Transport = require('winston-transport')
 const { createRateLimitTypeDef } = require('graphql-rate-limit-directive')
+const { closeMutations } = require('../helpers/read-only')
 // const { GraphQLUpload } = require('graphql-upload')
 
 /* global WIKI */
@@ -69,6 +70,6 @@ WIKI.logger.info(`GraphQL Schema: [ OK ]`)
 
 module.exports = {
   typeDefs,
-  resolvers,
+  resolvers: closeMutations(resolvers),
   schemaDirectives
 }
