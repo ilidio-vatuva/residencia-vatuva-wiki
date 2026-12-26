@@ -9,6 +9,7 @@ const KnexSessionStore = require('connect-session-knex')(session)
 const favicon = require('serve-favicon')
 const path = require('path')
 const _ = require('lodash')
+const readOnly = require('./helpers/read-only')
 
 /* global WIKI */
 
@@ -69,6 +70,7 @@ module.exports = async () => {
   // Custom REST API (own auth, before Passport)
   // ----------------------------------------
 
+  app.use(readOnly.refuseWrites)
   app.use('/', ctrl.api)
 
   // ----------------------------------------

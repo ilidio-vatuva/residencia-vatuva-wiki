@@ -1,6 +1,7 @@
 const express = require('express')
 const router = express.Router()
 const pageHelper = require('../helpers/page')
+const { refuseEditor } = require('../helpers/read-only')
 const _ = require('lodash')
 const CleanCSS = require('clean-css')
 const moment = require('moment')
@@ -101,7 +102,7 @@ router.get(['/d', '/d/*'], async (req, res, next) => {
 /**
  * Create/Edit document
  */
-router.get(['/e', '/e/*'], async (req, res, next) => {
+router.get(['/e', '/e/*'], refuseEditor, async (req, res, next) => {
   const pageArgs = pageHelper.parsePath(req.path, { stripExt: true })
 
   if (WIKI.config.lang.namespacing && !pageArgs.explicitLocale) {
